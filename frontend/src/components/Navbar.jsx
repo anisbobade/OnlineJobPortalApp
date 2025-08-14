@@ -55,8 +55,8 @@ class Navbar extends React.Component {
                 </Link>
               </li>
               <li className="nav-item">
-                <Link className="nav-link active text-white" to="/recruiter">
-                  Recruiter Login
+                <Link className="nav-link active text-white" to="/recuiter">
+                  Recuiter Login
                 </Link>
               </li>
             </ul>

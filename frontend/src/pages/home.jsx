@@ -1,5 +1,5 @@
 import React from "react";
-import "../pages/pages.css"
+import '../assets/css/pages.css';
 import imgss from "../assets/homepage.jpg";
 const Home = () => {
   return (

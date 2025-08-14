@@ -1,32 +1,173 @@
-import React from "react";
-import ReactDOM from "react-dom";
-import "../pages/pages.css"
+import React, { useState } from "react";
+import ApiService from "../components/services/Apiservice";
+import "bootstrap/dist/css/bootstrap.min.css";
 
-class Recuiter extends React.Component {
+export default function Recruiter() {
+  let [isLogin, setIsLogin] = useState(true);
+  let [formData, setFormData] = useState({
+    name: "",
+    username: "",
+    email: "",
+    password: ""
+  });
 
-    render() {
-        return (
-            <>
-                <div className="login-body ">
-                    <div className="fm-adm-page">
-                        <h1>Recuiter Login </h1>
-                        <form>
-                            <div className="mb-3">
-                                <label htmlFor="exampleInputEmail1" className="form-label">Email address</label>
-                                <input type="email" className="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" required />
-                                {/* <div id="emailHelp" className="form-text mt-2" >We'll never share your email with anyone else.</div> */}
-                            </div>
-                            <div className="mb-3">
-                                <label htmlFor="exampleInputPassword1" className="form-label">Password</label>
-                                <input type="password" className="form-control" id="exampleInputPassword1" required/>
-                            </div>
-                           
-                            <button type="submit" className="btn btn-primary">Submit</button>
-                        </form>
-                    </div>
-                </div>
-            </>
-        )
-    }
+  let handleChange = (e) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  // Recuiter LOGIN
+  let handleLogin = (e) => {
+    e.preventDefault();
+    ApiService.saverecuiterlogin({
+      email: formData.email,
+      password: formData.password
+    })
+      .then((res) => {
+        alert(res.data.msg);
+        if (res.data.msg === "Verified") {
+          window.location.href = "/recuiterdashboard";
+        }
+      })
+     .catch((err) => {
+  if (err.response && err.response.data) {
+    console.error("Login error:", err.response.data);
+  } else {
+    console.error("Login error:", err.message);
+  }
+  alert("Cannot logging in");
+});
+
+
+  };
+
+  // Recuiter REGISTER
+  let handleRegister = (e) => {
+    e.preventDefault();
+    ApiService.saverecuiterregister({
+      name: formData.name,
+      username: formData.username,
+      email: formData.email,
+      password: formData.password
+    })
+      .then((res) => {
+        alert(res.data.msg);
+        if (res.data.msg === "Registered Successfully") {
+          setIsLogin(true);
+          setFormData({
+            name: "",
+            username: "",
+            email: "",
+            password: ""
+          });
+        }
+      })
+      .catch((err) => {
+        console.error(err);
+        alert("Error while registering");
+      });
+  };
+
+  return (
+    <div className="container mt-5" style={{ maxWidth: "500px" }}>
+      <h2 className="text-center mb-4">{isLogin ? "Recruiter Login" : "Recruiter Register"}</h2>
+
+      {isLogin ? (
+        // LOGIN FORM
+        <form onSubmit={handleLogin}>
+          <div className="mb-3">
+            <label>Email</label>
+            <input
+              type="email"  // changed to email type for validation
+              name="email"
+              className="form-control"
+              value={formData.email}
+              onChange={handleChange}
+              required
+            />
+          </div>
+          <div className="mb-3">
+            <label>Password</label>
+            <input
+              type="password"
+              name="password"
+              className="form-control"
+              value={formData.password}
+              onChange={handleChange}
+              required
+            />
+          </div>
+          <button className="btn btn-primary w-100">Login</button>
+          <p className="text-center mt-3">
+            Don't have an account?{" "}
+            <span
+              className="text-primary"
+              style={{ cursor: "pointer" }}
+              onClick={() => setIsLogin(false)}
+            >
+              Register here
+            </span>
+          </p>
+        </form>
+      ) : (
+        // REGISTER FORM
+        <form onSubmit={handleRegister}>
+          <div className="mb-3">
+            <label>Full Name</label>
+            <input
+              type="text"
+              name="name"
+              className="form-control"
+              value={formData.name}
+              onChange={handleChange}
+              required
+            />
+          </div>
+          <div className="mb-3">
+            <label>Username</label>
+            <input
+              type="text"
+              name="username"
+              className="form-control"
+              value={formData.username}
+              onChange={handleChange}
+              required
+            />
+          </div>
+          <div className="mb-3">
+            <label>Email</label>
+            <input
+              type="email"
+              name="email"
+              className="form-control"
+              value={formData.email}
+              onChange={handleChange}
+              required
+            />
+          </div>
+          <div className="mb-3">
+            <label>Password</label>
+            <input
+              type="password"
+              name="password"
+              className="form-control"
+              value={formData.password}
+              onChange={handleChange}
+              required
+            />
+          </div>
+          <button className="btn btn-success w-100">Register</button>
+          <p className="text-center mt-3">
+            Already have an account?{" "}
+            <span
+              className="text-primary"
+              style={{ cursor: "pointer" }}
+              onClick={() => setIsLogin(true)}
+            >
+              Login here
+            </span>
+          </p>
+        </form>
+      )}
+    </div>
+  );
 }
-export default Recuiter;

@@ -6,9 +6,15 @@ let adminController = require('../controllers/admincontroller');
 router.post('/login', adminController.loginAdmin);
 
 //User Register route
-router.post('/register',adminController.UserRegister);
+router.post('/userregister',adminController.UserRegister);
 
 //user login route
 router.post('/userlogin',adminController.UserLogin);
+
+//Recuiter Register route
+router.post('/recuiterregister', adminController.RecuiterRegister);
+
+// Recuiter login route
+ router.post('/recuiterlogin', adminController.RecuiterLogin);
 
 module.exports = router;
