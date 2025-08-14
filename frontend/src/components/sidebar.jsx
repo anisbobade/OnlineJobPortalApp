@@ -12,7 +12,7 @@ const Sidebar = ({ isOpen, links, title }) => {
 
   return (
     <nav
-      className="sidebar bg-dark text-white p-3 d-flex flex-column justify-content-between"
+      className="sidebar  text-white p-3 d-flex flex-column justify-content-between"
       style={{ width: isOpen ? 250 : 60, minHeight: "100vh", transition: "width 0.3s" }}
     >
       <div>

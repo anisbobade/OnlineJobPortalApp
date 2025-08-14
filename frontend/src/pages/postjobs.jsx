@@ -1,4 +1,7 @@
 import React, { useState } from "react";
+import "../assets/css/pages.css";
+import logo from "../assets/carriormitra.png";
+
 
 let PostJobs = () => {
   const [formData, setFormData] = useState({
@@ -32,11 +35,24 @@ let PostJobs = () => {
   };
 
   return (
-    <div className="container my-4">
+    <div className=" container my-4">
       <div className="row justify-content-center">
         <div className="col-lg-8 col-md-10 col-sm-12">
-          <div className="card shadow p-4">
-            <h2 className="text-center mb-4">Add Job</h2>
+          <div className="postjob card shadow p-4">
+          <div className="text-center mb-3">
+                        <img
+                            src={logo}
+                            alt="CareerMitra Logo"
+                            style={{
+                                height: "100px",
+                                width: "auto",
+                                marginTop:"-24px",
+                                objectFit: "contain",
+                               
+                            }}
+                        />
+                    </div>
+            <h2 className="text-center mb-3"style={{marginTop:"-5vh"}}>Post Job</h2>
             <p className="text-center">Fill Details To Post A New Job.</p>
 
             <form onSubmit={handleSubmit}>

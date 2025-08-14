@@ -266,3 +266,197 @@
 .btn:hover {
     background-color: #176ac4;
 }
+
+.adminfrm {
+    background: linear-gradient(to right, #2C5364, #203A43, #0F2027);
+    height: auto;
+    width: 60vh;
+    padding: 5vh;
+    border-radius: 20px;
+    box-sizing: border-box;
+  }
+  
+ 
+  @media (max-width: 1024px) {
+    .adminfrm {
+      width: 55vh;
+      height: auto;
+      padding: 4vh;
+    }
+  }
+  
+
+  @media (max-width: 768px) {
+    .adminfrm {
+      width: 90%;
+      height: auto;
+      padding: 3vh;
+    }
+  }
+  
+ 
+  @media (max-width: 480px) {
+    .adminfrm {
+      width: 95%;
+      height: auto;
+      padding: 2vh;
+    }
+  }
+  
+  .Adminbdy{
+    background: #617c8d; 
+    background: -webkit-linear-gradient(to right, #323d48, #3d8abd);  /* Chrome 10-25, Safari 5.1-6 */
+    background: linear-gradient(to right, #1a3b49, #203A43, #224554,);  
+  }
+
+  .sidebar{
+    background: linear-gradient(to right, #2C5364, #203A43, #0F2027);
+
+  }
+  
+  .admnavbar{
+    background: linear-gradient(to right, #0F2027, #203A43, #2C5364);
+    color: #7774b0;
+    height: 10vh;
+  }
+
+
+  /* user section */
+  
+
+  .userfrm {
+    background: linear-gradient(to right, #2C5364, #203A43, #0F2027);
+    width: 100%;
+    max-width: 450px;
+    padding: 25px;
+    border-radius: 20px;
+    color: white;
+    box-sizing: border-box;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  }
+  
+  .logo-img {
+    height: 100px;
+    width: auto;
+    object-fit: contain;
+    margin-top: -35px;
+  }
+  
+  .toggle-link {
+    cursor: pointer;
+    text-decoration: underline;
+  }
+  
+  @media (max-width: 768px) {
+    .userfrm {
+      padding: 20px;
+      max-width: 90%;
+    }
+    .logo-img {
+      height: 70px;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .userfrm {
+      padding: 15px;
+      max-width: 95%;
+    }
+    .logo-img {
+      height: 60px;
+    }
+  }
+  
+  .userbody{
+    background: #617c8d; 
+    background: -webkit-linear-gradient(to right, #323d48, #3d8abd);  
+    background: linear-gradient(to right, #1a3b49, #203A43, #224554,);  
+  }
+
+  /* user dashbord */
+  .usernavbar{
+    background: linear-gradient(to right, #0F2027, #203A43, #2C5364);
+    color: #7774b0;
+    height: 10vh;
+  }
+
+  /* recfrm  section*/
+
+  .recuiterfrm {
+    background: linear-gradient(to right, #2C5364, #203A43, #0F2027);
+    width: 100%;
+    max-width: 450px;
+    padding: 25px;
+    border-radius: 20px;
+    color: white;
+    box-sizing: border-box;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  }
+  
+  .logo-img {
+    height: 100px;
+    width: auto;
+    object-fit: contain;
+    margin-top: -35px;
+  }
+  
+  .toggle-link {
+    cursor: pointer;
+    text-decoration: underline;
+  }
+  
+  @media (max-width: 768px) {
+    .recuiterfrm {
+      padding: 20px;
+      max-width: 90%;
+    }
+    .logo-img {
+      height: 70px;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .recuiterfrm {
+      padding: 15px;
+      max-width: 95%;
+    }
+    .logo-img {
+      height: 60px;
+    }
+  }
+  
+  .recuiterbody{
+    background: #617c8d; 
+    background: -webkit-linear-gradient(to right, #323d48, #3d8abd);  
+    background: linear-gradient(to right, #1a3b49, #203A43, #224554,);  
+  }
+
+  /* user dashbord */
+  .recuiternavbar{
+    background: linear-gradient(to right, #0F2027, #203A43, #2C5364);
+    color: #7774b0;
+    height: 10vh;
+  }
+  
+
+  /* rdetails section started */
+.rdetails{
+    background: linear-gradient(to right, #2C5364, #203A43, #0F2027);
+    color: white;
+    border-radius: 20px;
+    width: 100vh;
+}
+
+/* rcompany details */
+.rcompanydetails{
+    background: linear-gradient(to right, #2C5364, #203A43, #0F2027);
+    color: white;
+    border-radius: 20px;
+}
+
+/* postjob section  */
+.postjob{
+    background: linear-gradient(to right, #2C5364, #203A43, #0F2027);
+    color: white;
+    border-radius: 20px;
+}

@@ -1,4 +1,6 @@
 import React, { useState } from "react";
+import "../assets/css/pages.css";
+import logo from "../assets/carriormitra.png";
 
 let Rdetails = () => {
   let [formData, setFormData] = useState({
@@ -50,13 +52,26 @@ let Rdetails = () => {
   };
 
   return (
-    <div className="container mt-4">
-      <h2 className="mb-3 text-center">Add Recruiter Details</h2>
+    <div className="rdetails container justify-content-center align-items-center">
+  
+      <div className="text-center mb-3">
+                        <img
+                            src={logo}
+                            alt="CareerMitra Logo"
+                            style={{
+                                height: "100px",
+                                width: "auto",
+                                objectFit: "contain",
+                               
+                            }}
+                        />
+                    </div>
+      <h2 className="mb-3 text-center" style={{marginTop:"-5vh"}}>Add Recruiter Details</h2>
       <p className="text-center">
         Here you can add your details. Make sure to fill in all the required fields.
       </p>
 
-      <form className="row g-3" onSubmit={handleSubmit}>
+      <form className="row g-3 " style={{ padding:"2vh"}} onSubmit={handleSubmit}>
         <div className="col-md-6">
           <label htmlFor="recruiterName" className="form-label">Recruiter Name</label>
           <input type="text" className="form-control" id="recruiterName" value={formData.recruiterName} onChange={handleChange} required />
@@ -92,7 +107,7 @@ let Rdetails = () => {
           <input type="date" className="form-control" id="dob" value={formData.dob} onChange={handleChange} required />
         </div>
 
-        <div className="col-8">
+        <div className="col-12">
           <label htmlFor="address" className="form-label">Address</label>
           <textarea className="form-control" id="address" value={formData.address} onChange={handleChange} rows="2" required></textarea>
         </div>
@@ -118,7 +133,7 @@ let Rdetails = () => {
 
         {/* Success Message at the End */}
         {successMsg && (
-          <div className="col-12 mt-3">
+          <div className="col-10 mt-3">
             <div className="alert alert-success text-center" role="alert">
               {successMsg}
             </div>

@@ -1,21 +1,22 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import logo from "../assets/logo1.jpeg";
+import logo from "../assets/carriormitra.png";
 
 class Navbar extends React.Component {
   render() {
     return (
-      <nav className="navbar navbar-expand-lg bg-dark">
+      <nav className="navbar navbar-expand-lg bg-dark " style={{height:"12vh"}}>
         <div className="container-fluid">
           <div className="imagess">
             <img
               src={logo}
               alt="No image found"
               style={{
-                height: "8vh",
-                width: "15vh",
+                height: "15vh",
+                width: "22vh",
+
                 transition: "height 0.3s ease",
-                border: "2px solid yellow",
+               
               }}
             />
           </div>

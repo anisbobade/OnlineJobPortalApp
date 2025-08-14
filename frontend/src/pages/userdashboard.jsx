@@ -1,6 +1,8 @@
 import React, { useState } from "react";
 import { Outlet } from "react-router-dom";
 import Sidebar from "../components/sidebar";
+import "../assets/css/pages.css";
+import logo from "../assets/carriormitra.png";
 import {
   FaUser,
   FaClipboardList,
@@ -23,13 +25,32 @@ let Userdashboard = () => {
 
   return (
     <div className="user-dashboard d-flex" style={{ minHeight: "100vh" }}>
-      <Sidebar isOpen={sidebarOpen} links={userLinks} title="User Section" />
+      <Sidebar
+        isOpen={sidebarOpen}
+        links={userLinks}
+        title={
+          <div className="d-flex flex-column ">
+            <img
+              src={logo}
+              alt="CareerMitra Logo"
+              style={{
+                height: "100px",
+                width: "auto",
+                objectFit: "contain",
+                marginBottom: "8px", 
+              }}
+            />
+            <span style={{ fontWeight: "bold", fontSize: "1rem", marginRight: "5px" }}>
+              User Section
+            </span>
+          </div>
+        }
+      />
 
       <div className="flex-grow-1 d-flex flex-column">
-        <nav className="navbar navbar-dark bg-dark shadow-sm">
+        <nav className="usernavbar">
           <div className="container-fluid d-flex justify-content-between align-items-center">
-           
-            <span className="navbar-brand fw-bold fs-4">User Dashboard</span>
+            <span className="navbar-brand fw-bold fs-4 mt-3">User Dashboard</span>
             <div></div>
           </div>
         </nav>
@@ -41,5 +62,4 @@ let Userdashboard = () => {
     </div>
   );
 };
-
 export default Userdashboard;

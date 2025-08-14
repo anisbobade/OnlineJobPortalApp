@@ -2,6 +2,8 @@ import React, { useState } from "react";
 import { Outlet } from "react-router-dom";
 import Sidebar from "../components/sidebar";
 import { FaUser } from "react-icons/fa";
+import logo from "../assets/carriormitra.png";
+import "../assets/css/pages.css"
 
 const adminLinks = [
   { to: "/admindashboard/viewuser", icon: <FaUser />, label: "View Users" },
@@ -15,18 +17,32 @@ const Admindashboard = () => {
 
   return (
     <div className="admin-dashboard d-flex" style={{ minHeight: "100vh" }}>
-      <Sidebar isOpen={sidebarOpen} links={adminLinks} title="Admin Section" />
+      <Sidebar
+        isOpen={sidebarOpen}
+        links={adminLinks}
+        title={
+          <div className="d-flex flex-column align-items-center">
+            <img
+              src={logo}
+              alt="CareerMitra Logo"
+              style={{
+                height: "100px",
+                width: "auto",
+                objectFit: "contain",
+                marginBottom: "8px", 
+              }}
+            />
+            <span style={{ fontWeight: "bold", fontSize: "1rem", marginRight: "5px" }}>
+              Admin Section
+            </span>
+          </div>
+        }
+      />
 
       <div className="flex-grow-1 d-flex flex-column">
-        <nav className="navbar navbar-dark bg-dark shadow-sm">
+        <nav className="admnavbar">
           <div className="container-fluid d-flex justify-content-between align-items-center">
-            {/* <button
-              className="btn btn-outline-light btn-sm"
-              onClick={toggleSidebar}
-            >
-              ☰
-            </button> */}
-            <span className="navbar-brand fw-bold fs-4">Admin Dashboard</span>
+            <span className="navbar-brand fw-bold fs-4 mt-3">Admin Dashboard</span>
             <div></div>
           </div>
         </nav>

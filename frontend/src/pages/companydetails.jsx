@@ -1,4 +1,6 @@
 import React, { useState } from "react";
+import "../assets/css/pages.css";
+import logo from "../assets/carriormitra.png";
 
 let CompanyDetails = () => {
   const [formData, setFormData] = useState({
@@ -27,11 +29,24 @@ let CompanyDetails = () => {
   return (
     <div className="container my-4">
       <div className="row justify-content-center">
-        <div className="col-lg-6 col-md-8 col-sm-10">
-          <div className="card shadow p-4">
-            <h2 className="text-center mb-4">Add Company Details</h2>
+        <div className=" col-lg-6 col-md-8 col-sm-10">
+          <div className=" rcompanydetails card shadow p-4">
+          <div className="text-center mb-3">
+                        <img
+                            src={logo}
+                            alt="CareerMitra Logo"
+                            style={{
+                                height: "100px",
+                                width: "auto",
+                                marginTop:"-24px",
+                                objectFit: "contain",
+                               
+                            }}
+                        />
+                    </div>
+            <h2 className="text-center mb-2" style={{marginTop:"-5vh"}}>Add Company Details</h2>
 
-              <p className="text-center mt-3">
+              <p className="text-center mt-1">
               You Can Add Company Details Here
             </p>
             
@@ -47,7 +62,7 @@ let CompanyDetails = () => {
                   id="recuiterName"
                   value={formData.recuiterName}
                   onChange={handleChange}
-                  placeholder="Enter Recuiter name"
+                  placeholder="Enter Recuiter Name"
                   required
                 />
               </div>
